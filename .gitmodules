@@ -1,9 +1,28 @@
-[submodule "include/imgui"]
-	path = include/imgui
-	url = https://github.com/ocornut/imgui.git
-[submodule "include/volk"]
-	path = include/volk
-	url = https://github.com/zeux/volk.git
-[submodule "include/glfw"]
-	path = include/glfw
+[submodule "include/external/vk-bootstrap"]
+	path = include/external/vk-bootstrap
+	url = https://github.com/charles-lunarg/vk-bootstrap
+	shallow = true
+[submodule "include/external/glfw"]
+	path = include/external/glfw
 	url = https://github.com/glfw/glfw.git
+	shallow = true
+[submodule "include/external/glm"]
+	path = include/external/glm
+	url = https://github.com/g-truc/glm
+	shallow = true
+[submodule "include/external/rapidobj"]
+	path = include/external/rapidobj
+	url = https://github.com/guybrush77/rapidobj.git
+	shallow = true
+[submodule "include/external/fastgltf"]
+	path = include/external/fastgltf
+	url = https://github.com/spnda/fastgltf.git
+	shallow = true
+[submodule "include/external/quill"]
+	path = include/external/quill
+	url = https://github.com/odygrd/quill.git
+	shallow = true
+[submodule "include/external/imgui"]
+	path = include/external/imgui
+	url = https://github.com/krishna2803/imgui.git
+	shallow = true
