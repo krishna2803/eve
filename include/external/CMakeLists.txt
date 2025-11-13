@@ -1,3 +1,5 @@
+# include/external/cmake
+
 # fastgltf options
 set(FASTGLTF_COMPILE_AS_CPP20 ON)
 
@@ -27,9 +29,6 @@ elseif(COMPILER_SUPPORTS_AVX)
 elseif(COMPILER_SUPPORTS_SSE42)
   set(GLM_ENABLE_SIMD_SSE4_2 ON)
 endif()
-
-# Quill options
-set(QUILL_X86ARCH ON)
 
 # Add external library subdirectories
 add_subdirectory(fastgltf)
@@ -68,6 +67,10 @@ target_include_directories(
 
 target_link_libraries(imgui PUBLIC glfw Vulkan::Vulkan)
 target_compile_definitions(imgui PRIVATE IMGUI_IMPL_GLFW_DISABLE_X11)
+
+# quill
+target_compile_options(quill INTERFACE "-march=native" "-mtune=native")
+set(QUILL_X86ARCH ON)
 
 add_library(external INTERFACE)
 target_link_libraries(

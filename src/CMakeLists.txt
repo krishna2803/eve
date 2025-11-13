@@ -1,3 +1,5 @@
+# src/Cmakelists.txt
+
 # main binary
 add_executable(${PROJECT_NAME} main.cc)
 
@@ -6,7 +8,6 @@ target_precompile_headers(${PROJECT_NAME} PUBLIC
   <optional>
   <string>
   <vector>
-  <glm/vec4.hpp>
   <vulkan/vulkan.h>
   <vulkan/vulkan.hpp>
   <vulkan/vulkan_raii.hpp>
@@ -23,16 +24,16 @@ target_compile_options(${PROJECT_NAME} PRIVATE
   -Wall
   -Wextra
   -Werror
-  # -O3
 )
 
-# libraries
+# include paths
 target_include_directories(${PROJECT_NAME} PRIVATE
-  ${CMAKE_SOURCE_DIR}/include
   ${CMAKE_CURRENT_SOURCE_DIR}
   ${STB_INCLUDE_DIR}
 )
 
-target_link_libraries(${PROJECT_NAME} PRIVATE external)
+# link libraries
+target_link_libraries(${PROJECT_NAME} PRIVATE eve_lib)
 
+# subdirectories
 add_subdirectory(eve)
