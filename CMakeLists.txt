@@ -29,9 +29,6 @@ set(CMAKE_LINKER_TYPE LLD)
 # compile time definitions
 add_compile_definitions(ASSET_DIR="${CMAKE_SOURCE_DIR}/assets")
 
-# dynamic linking
-set(BUILD_SHARED_LIBS OFF)
-
 # output directories
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})
 set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_BINARY_DIR})

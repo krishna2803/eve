@@ -53,10 +53,13 @@ function(get_shader_stage SHADER_PATH OUT_STAGE OUT_PROFILE)
   endif()
 endfunction()
 
+set(SHADER_OUTPUT_DIR ${CMAKE_BINARY_DIR}/shaders)
+file(MAKE_DIRECTORY ${SHADER_OUTPUT_DIR})
+
 # compile glsl shaders
 foreach(GLSL ${GLSL_SOURCE_FILES})
   get_filename_component(FILE_NAME ${GLSL} NAME)
-  set(SPIRV "${CMAKE_CURRENT_SOURCE_DIR}/${FILE_NAME}.spv")
+  set(SPIRV "${SHADER_OUTPUT_DIR}/${FILE_NAME}.spv")
   
   add_custom_command(
     OUTPUT ${SPIRV}
@@ -69,7 +72,7 @@ endforeach()
 # compile hlsl shaders
 foreach(HLSL ${HLSL_SOURCE_FILES})
   get_filename_component(FILE_NAME ${HLSL} NAME)
-  set(SPIRV "${CMAKE_CURRENT_SOURCE_DIR}/${FILE_NAME}.spv")
+  set(SPIRV "${SHADER_OUTPUT_DIR}/${FILE_NAME}.spv")
   
   get_shader_stage(${HLSL} SHADER_STAGE SHADER_PROFILE)
   
