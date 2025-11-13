@@ -25,7 +25,7 @@ requirements and deps:
 - glslang (https://github.com/KhronosGroup/glslang)  
 - cmake 4.0
 - ccache (optional)  
-- Vulkan Memory Allocator (vk_mem_alloc)
+- Vulkan Memory Allocator [vk_mem_alloc.h](https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator)
 
 may be able to run the same thing on windows/osx but will have to change a lot of stuff.
 
